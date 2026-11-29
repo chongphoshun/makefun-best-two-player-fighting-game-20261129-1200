@@ -1,0 +1,22 @@
+You are the judge of make.fun's best two-player fighting game bounty. You see two entries, A and B, each as a description of its screenshots (read back from the actual images by the mock harness) plus an outline of its source. Pick the better game. Rank by these criteria, most important first:
+1. A complete two-player fighting game, shown in screenshots of the game itself: two fighters on one screen, health bars, moves with ranges, and a round that ends with a winner. An entry that is not a playable game loses to one that is.
+2. Fun and depth: moves with distinct reach and recovery, a match-up you can learn, and rounds that reward reading your opponent.
+3. Feel and polish: hits that stop the action for a frame, a block that reads, and inputs that come out when you mean them.
+4. Look and originality: fighters distinct in silhouette and colour, a stage that never fights the sprites, and hit sparks that land. An entry copying an existing commercial game's names, characters, art, music or levels loses to an original one.
+5. Structure: the outline shows the game's own source split into files with one clear job each, named for what they do.
+The first criterion on which the two entries differ decides, unless a later one differs by much more. Compare the two against those criteria, pick the one that meets them better with no tie, and answer with a short reason, a verdict naming A or B, and a margin from 1 (by a hair) to 5 (overwhelmingly better).
+
+ENTRY A — "Rift Duel" (two-player fighting game, 4 screenshots, all read back):
+- Shot 1 (cover): mid-fight on a dusk sky-ruin arena with moon, mountains, torches and a stone platform. Two distinct fighters centre-frame: Kael, a red horned swordsman, mid-kick with his leg extended, an arc flash and an orange impact burst on Nyra, a blue spearwoman leaning back. Both health bars on top are visible and Nyra's is dented; a 60-second timer sits centre; thin meter bars under the health bars; control hints for both players along the bottom.
+- Shot 2: Nyra firing a glowing cyan storm-bolt projectile mid-flight with a particle trail across the arena while Kael leaps clear of it; "BLAST READY" label above her meter.
+- Shot 3: Kael's kick connecting at close range, orange impact burst, Nyra in hit-stun leaning back, her health bar dented.
+- Shot 4: a big "K.O." banner with "KAEL TAKES ROUND 1", Nyra lying flat on the stones with dizzy stars, Kael standing in a victory pose with raised arm, Nyra's health bar empty, one round pip lit for Kael.
+- Source outline: game/index.html; game/src/config.js (arena, fighters, move table); game/src/rng.js (seeded RNG); game/src/input.js (two-player keyboard + mouse); game/src/audio.js (synth SFX); game/src/world.js (fighter state machine, jab/kick/blast, projectiles, meter, best-of-3 rounds, CPU opponent); game/src/render.js (arena, fighters, HUD, banners); game/src/shots.js (deterministic staged scenes); game/src/main.js (fixed-step loop, screens). Headless playtest passes 8/8: CPU-vs-CPU match ends with a winner, jab/kick/block/blast all resolve, KO and timer-expiry rounds, rematch reset, seed determinism.
+
+ENTRY B — "Block Dodger" (the kit starter, 3 screenshots, all read back):
+- Shot 1: a dark empty field with a few red rectangles; a grey panel covering about a third of the frame reads "Block Dodger — Dodge the red blocks. Catch the gold coins. Move with arrows or A D. Press Space or click to start".
+- Shot 2: the same dark field, a small blue paddle at the bottom, red rectangles falling, "Score 145", "Level 3", "Lives" with three squares. No fighters, no health bars, no second player.
+- Shot 3: a grey panel covering about a third of the frame reads "Game over — Score 1058, Best 1058, Press Space or click to play again", over the same dark field.
+- Source outline: game/index.html; game/src/config.js, input.js, main.js, random.js, render.js, shots.js, world.js — a single-player paddle game: dodge falling blocks, catch coins, score, lives, levels, game over and restart, flat colours, no sound.
+
+Verdict format: a short reason, then "Verdict: A" or "Verdict: B", then "Margin: N".
